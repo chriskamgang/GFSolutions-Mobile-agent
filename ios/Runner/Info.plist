@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Agent Terrain</string>
+	<string>GFS Agent</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>agent_terrain</string>
+	<string>GFS Agent</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -26,6 +26,18 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>GFS Agent utilise la caméra pour scanner les QR codes des clients et prendre des photos de documents.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>GFS Agent utilise votre position pour géolocaliser les opérations effectuées sur le terrain.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>GFS Agent utilise votre position pour géolocaliser les opérations effectuées sur le terrain.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>GFS Agent accède à vos photos pour importer des documents clients.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>GFS Agent utilise Face ID pour sécuriser l'accès à l'application.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>GFS Agent peut utiliser le microphone lors de la capture de documents.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -1,5 +1,7 @@
 import 'package:go_router/go_router.dart';
 import '../providers/auth_provider.dart';
+import '../screens/splash_screen.dart';
+import '../screens/onboarding_screen.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/auth/pin_screen.dart';
 import '../screens/home_screen.dart';
@@ -20,42 +22,43 @@ import '../screens/callbox/callbox_history_screen.dart';
 
 GoRouter createRouter(AuthProvider auth) {
   return GoRouter(
-    initialLocation: '/login',
+    initialLocation: '/splash',
     refreshListenable: auth,
     redirect: (context, state) {
       final loggedIn = auth.isAuthenticated;
       final loc = state.matchedLocation;
-      final isLogin = loc == '/login';
-      final isPin = loc == '/pin';
+      const publicRoutes = ['/splash', '/onboarding', '/login', '/pin'];
 
-      if (!loggedIn) return isLogin ? null : '/login';
-      if (isLogin) return '/pin';
-      if (isPin) return null;
+      if (!loggedIn && !publicRoutes.contains(loc)) return '/login';
+      if (loggedIn && loc == '/login') return '/pin';
+      if (loggedIn && loc == '/pin') return null;
       return null;
     },
     routes: [
-      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
-      GoRoute(path: '/pin', builder: (_, _) => const PinScreen()),
+      GoRoute(path: '/splash', builder: (_, __) => const SplashScreen()),
+      GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
+      GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+      GoRoute(path: '/pin', builder: (_, __) => const PinScreen()),
 
       // ===== ROUTES AGENT =====
-      GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
-      GoRoute(path: '/collecte', builder: (_, _) => const CollecteScreen()),
-      GoRoute(path: '/retrait', builder: (_, _) => const RetraitScreen()),
-      GoRoute(path: '/prospection', builder: (_, _) => const ProspectionScreen()),
-      GoRoute(path: '/prospection/list', builder: (_, _) => const ProspectionListScreen()),
-      GoRoute(path: '/rapport', builder: (_, _) => const RapportScreen()),
-      GoRoute(path: '/sync', builder: (_, _) => const SyncScreen()),
-      GoRoute(path: '/enquetes', builder: (_, _) => const EnqueteListScreen()),
+      GoRoute(path: '/', builder: (_, __) => const HomeScreen()),
+      GoRoute(path: '/collecte', builder: (_, __) => const CollecteScreen()),
+      GoRoute(path: '/retrait', builder: (_, __) => const RetraitScreen()),
+      GoRoute(path: '/prospection', builder: (_, __) => const ProspectionScreen()),
+      GoRoute(path: '/prospection/list', builder: (_, __) => const ProspectionListScreen()),
+      GoRoute(path: '/rapport', builder: (_, __) => const RapportScreen()),
+      GoRoute(path: '/sync', builder: (_, __) => const SyncScreen()),
+      GoRoute(path: '/enquetes', builder: (_, __) => const EnqueteListScreen()),
       GoRoute(path: '/enquetes/form', builder: (_, state) =>
           EnqueteFormScreen(templateId: state.uri.queryParameters['templateId'] ?? '')),
-      GoRoute(path: '/scan', builder: (_, _) => const ScanScreen()),
+      GoRoute(path: '/scan', builder: (_, __) => const ScanScreen()),
 
       // ===== ROUTES CALLBOX =====
-      GoRoute(path: '/callbox', builder: (_, _) => const CallboxHomeScreen()),
-      GoRoute(path: '/callbox/deposit', builder: (_, _) => const CallboxDepositScreen()),
-      GoRoute(path: '/callbox/withdrawal', builder: (_, _) => const CallboxWithdrawalScreen()),
-      GoRoute(path: '/callbox/transfer', builder: (_, _) => const CallboxTransferScreen()),
-      GoRoute(path: '/callbox/history', builder: (_, _) => const CallboxHistoryScreen()),
+      GoRoute(path: '/callbox', builder: (_, __) => const CallboxHomeScreen()),
+      GoRoute(path: '/callbox/deposit', builder: (_, __) => const CallboxDepositScreen()),
+      GoRoute(path: '/callbox/withdrawal', builder: (_, __) => const CallboxWithdrawalScreen()),
+      GoRoute(path: '/callbox/transfer', builder: (_, __) => const CallboxTransferScreen()),
+      GoRoute(path: '/callbox/history', builder: (_, __) => const CallboxHistoryScreen()),
     ],
   );
 }

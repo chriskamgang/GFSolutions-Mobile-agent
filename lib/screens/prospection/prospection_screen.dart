@@ -35,6 +35,7 @@ class _ProspectionScreenState extends State<ProspectionScreen> {
   File? _photoFile;
   File? _idDocPhotoFile;
   bool _saving = false;
+  bool _isSigningMode = false;
 
   static const _regions = [
     'Centre',
@@ -270,6 +271,7 @@ class _ProspectionScreenState extends State<ProspectionScreen> {
         ],
       ),
       body: SingleChildScrollView(
+        physics: _isSigningMode ? const NeverScrollableScrollPhysics() : null,
         padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
@@ -498,12 +500,17 @@ class _ProspectionScreenState extends State<ProspectionScreen> {
       ),
       child: Column(
         children: [
-          SizedBox(
-            height: 180,
-            child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(11)),
-              child: HandSignature(
-                control: _signatureCtrl,
+          Listener(
+            onPointerDown: (_) => setState(() => _isSigningMode = true),
+            onPointerUp: (_) => setState(() => _isSigningMode = false),
+            onPointerCancel: (_) => setState(() => _isSigningMode = false),
+            child: SizedBox(
+              height: 180,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(11)),
+                child: HandSignature(
+                  control: _signatureCtrl,
+                ),
               ),
             ),
           ),
